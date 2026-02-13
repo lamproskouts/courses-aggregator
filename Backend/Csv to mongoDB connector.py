@@ -3,21 +3,18 @@ import pymongo
 from datetime import datetime
 import os
 from langdetect import detect, DetectorFactory
-from dotenv import load_dotenv  # Εισαγωγή της βιβλιοθήκης
+from dotenv import load_dotenv  
 
-# Φόρτωση των μεταβλητών από το αρχείο password_hide.env
 load_dotenv("password_hide.env")
 
 DetectorFactory.seed = 0
 
-# Ανάγνωση των μεταβλητών περιβάλλοντος
 MONGO_URI = os.getenv("MONGO_URI")
 DATABASE_NAME = os.getenv("DATABASE_NAME")
 COLLECTION_NAME = os.getenv("COLLECTION_NAME")
 
 def get_mongo_collection():
     try:
-        # Έλεγχος αν φορτώθηκαν σωστά οι μεταβλητές
         if not MONGO_URI:
             raise ValueError("Το MONGO_URI δεν βρέθηκε στο αρχείο .env")
             
@@ -28,7 +25,6 @@ def get_mongo_collection():
         print(f"Σφάλμα κατά τη σύνδεση στη MongoDB: {e}")
         return None
 
-# --- Ο υπόλοιπος κώδικας παραμένει ο ίδιος ---
 
 def detect_language_safely(text):
     if not text or str(text).lower().strip() == "nan":
@@ -108,4 +104,5 @@ def main():
         print("ℹ Δεν βρέθηκαν δεδομένα για εισαγωγή.")
 
 if __name__ == "__main__":
+
     main()
